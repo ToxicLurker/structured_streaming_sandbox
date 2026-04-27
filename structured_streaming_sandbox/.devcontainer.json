@@ -1,0 +1,51 @@
+{
+    "name": "Python 3.14 devcontainer",
+    "dockerFile": "Dockerfile",
+    "postCreateCommand": "cd sandbox && poetry install",
+    // // Настройки VS Code внутри контейнера
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python", // Для Python поддержки
+                "ms-python.vscode-pylance", // Для автодополнения и анализа кода
+                "ms-python.isort",
+                "yzhang.markdown-all-in-one",
+                "ms-python.pylint",
+                "njpwerner.autodocstring"
+            ],
+            "settings": {
+                "python.defaultInterpreterPath": "/root/.cache/pypoetry/virtualenvs/sandbox-l_O5kSeZ-py3.14/bin/python3.14",
+                // "/usr/local/bin/python", // Путь к Python
+                "python.venvPath": "/root/.cache/pypoetry/virtualenvs/sandbox-l_O5kSeZ-py3.14/bin/python3.14", // Стандартный путь к venv Poetry (адаптируй, если другой)
+                "python.analysis.extraPaths": [
+                    "${workspaceFolder}"
+                ], // Для Pylance, чтобы видел за`висимости
+                "python.linting.enabled": true,
+                "python.linting.pylintEnabled": true, // Опционально, для линтинга
+                "python.languageServer": "Pylance",
+                "python.formatting.blackPath": "/usr/local/py-utils/bin/black",
+                "python.formatting.provider": "black",
+                // "pylint.path": [
+                //     "pylint"
+                // ],
+                "pylint.path": [
+                    "/root/.cache/pypoetry/virtualenvs/sandbox-l_O5kSeZ-py3.14/bin/python",
+                    "-m",
+                    "pylint"
+                ],
+                "python.analysis.typeCheckingMode": "basic",
+                "editor.formatOnSave": true,
+                "editor.codeActionsOnSave": {
+                    "source.organizeImports": true
+                },
+                "python.analysis.inlayHints.functionReturnTypes": true,
+                "python.analysis.inlayHints.variableTypes": true,
+                "python.testing.unittestEnabled": false,
+                "python.testing.pytestEnabled": true,
+                "pytest.command": "poetry run pytest",
+                "pylint.importStrategy": "fromEnvironment",
+                "livePreview.portNumber": 3001
+            }
+        }
+    }
+}

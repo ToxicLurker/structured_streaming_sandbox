@@ -1,0 +1,6 @@
+{
+    "python-envs.defaultEnvManager": "ms-python.python:poetry",
+    "python-envs.defaultPackageManager": "ms-python.python:poetry",
+    "python.defaultInterpreterPath": "/root/.cache/pypoetry/virtualenvs/sandbox-l_O5kSeZ-py3.14/bin/python",
+    "python.linting.pylintPath": "/root/.cache/pypoetry/virtualenvs/sandbox-l_O5kSeZ-py3.14/bin/pylint"
+}

@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  # Генератор данных
+  data-generator:
+    build: 
+      context: ./producer
+      dockerfile: .dockerfile
+    volumes:
+      - /home/kirill/Projects/structured_streaming_sandbox/data/input:/app/data/input
+    restart: unless-stopped
+    environment:
+      - INTERVAL=2  # интервал генерации в секундах
+      - PYTHONUNBUFFERED=1
+
+  # PySpark Structured Streaming потребитель
+  spark-streaming:
+    build: 
+      context: ./consumer
+      dockerfile: .dockerfile
+    # post_start:
+    #   - command: /home/kirill/Projects/structured_streaming_sandbox/sandbox/consumer/stream_start.sh
+    volumes:
+      - /home/kirill/Projects/structured_streaming_sandbox/data/input:/app/data/input
+      - /home/kirill/Projects/structured_streaming_sandbox/tmp/checkpoints:/tmp/checkpoints
+      - /home/kirill/Projects/structured_streaming_sandbox/sandbox/poetry.lock:/app/poetry.lock
+      - /home/kirill/Projects/structured_streaming_sandbox/sandbox/pyproject.toml:/app/pyproject.toml
+      - /home/kirill/.cache/pypoetry/virtualenvs/sandbox-w5dcvzRm-py3.12:/app/virtualenvs/sandbox-env
+    depends_on:
+      - data-generator
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+    # Ограничиваем память для локального режима
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+
+volumes:
+  streaming_data:      # Общий том для обмена данными
+  spark_checkpoints:   # Отдельный том для чекпоинтов Spark
